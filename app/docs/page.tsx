@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_OPEN_GRAPH } from "../../src/site/meta";
 import { DocsPage } from "../../src/views/Docs";
 
 export const metadata: Metadata = {
@@ -7,6 +8,7 @@ export const metadata: Metadata = {
     "Install Wingtics, wire a connector, and keep vendor keys on the server with @wingtics/next.",
   alternates: { canonical: "/docs" },
   openGraph: {
+    ...SITE_OPEN_GRAPH,
     title: "Docs — Wingtics",
     description:
       "Install Wingtics, wire a connector, and keep vendor keys on the server with @wingtics/next.",

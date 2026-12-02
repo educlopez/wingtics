@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CATALOG_GROUPS, catalogInGroup } from "../../src/catalog/items";
-import { SITE_URL } from "../../src/site/meta";
+import { SITE_OPEN_GRAPH, SITE_URL } from "../../src/site/meta";
 import { ComponentsIndex } from "../../src/views/ComponentsIndex";
 
 export const metadata: Metadata = {
@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   description: "Wingtics charts by type — live demos, variants, and install commands.",
   alternates: { canonical: "/components" },
   openGraph: {
+    ...SITE_OPEN_GRAPH,
     title: "Components — Wingtics",
     description: "Wingtics charts by type — live demos, variants, and install commands.",
     url: "/components",

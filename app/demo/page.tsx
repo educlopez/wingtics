@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_OPEN_GRAPH } from "../../src/site/meta";
 import { DemoPlatform } from "../../src/views/DemoPlatform";
 
 const DESCRIPTION =
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "/demo" },
   openGraph: {
+    ...SITE_OPEN_GRAPH,
     title: "Demo — Wingtics",
     description: DESCRIPTION,
     url: "/demo",

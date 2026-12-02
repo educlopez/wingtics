@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProsePage } from "../../src/views/Prose";
-import { REPO_URL } from "../../src/site/meta";
+import { REPO_URL, SITE_OPEN_GRAPH } from "../../src/site/meta";
 
 const DESCRIPTION =
   "How to reach the Wingtics maintainers: GitHub issues for bugs and features, private disclosure for security, and the friction log for papercuts.";
@@ -10,7 +10,12 @@ export const metadata: Metadata = {
   title: "Contact",
   description: DESCRIPTION,
   alternates: { canonical: "/contact" },
-  openGraph: { title: "Contact — Wingtics", description: DESCRIPTION, url: "/contact" },
+  openGraph: {
+    ...SITE_OPEN_GRAPH,
+    title: "Contact — Wingtics",
+    description: DESCRIPTION,
+    url: "/contact",
+  },
 };
 
 export default function Page() {
