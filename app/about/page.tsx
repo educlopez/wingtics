@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProsePage } from "../../src/views/Prose";
-import { REPO_URL } from "../../src/site/meta";
+import { REPO_URL, SITE_OPEN_GRAPH } from "../../src/site/meta";
 
 const DESCRIPTION =
   "Wingtics is an open-source React component kit for website analytics. One query model, six connectors, and a dashboard that survives changing analytics vendor.";
@@ -10,7 +10,12 @@ export const metadata: Metadata = {
   title: "About",
   description: DESCRIPTION,
   alternates: { canonical: "/about" },
-  openGraph: { title: "About — Wingtics", description: DESCRIPTION, url: "/about" },
+  openGraph: {
+    ...SITE_OPEN_GRAPH,
+    title: "About — Wingtics",
+    description: DESCRIPTION,
+    url: "/about",
+  },
 };
 
 export default function Page() {

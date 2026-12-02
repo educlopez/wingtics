@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CATALOG, catalogBySlug } from "../../../src/catalog/items";
 import { componentDescription, componentTitle } from "../../../src/catalog/seo";
-import { REPO_URL, SITE_URL } from "../../../src/site/meta";
+import { REPO_URL, SITE_OPEN_GRAPH, SITE_URL } from "../../../src/site/meta";
 import { ComponentDetail } from "../../../src/views/ComponentDetail";
 
 export function generateStaticParams() {
@@ -25,6 +25,7 @@ export async function generateMetadata({
     description,
     alternates: { canonical: url },
     openGraph: {
+      ...SITE_OPEN_GRAPH,
       title: `${title} — Wingtics`,
       description,
       url,

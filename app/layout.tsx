@@ -132,22 +132,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 },
               },
               {
-                // The audit tooling reads the first identity type it finds, and
-                // a library is a SoftwareApplication as much as it is source.
-                "@context": "https://schema.org",
-                "@type": "SoftwareApplication",
-                name: SITE_NAME,
-                description: SITE_DESCRIPTION,
-                url: SITE_URL,
-                applicationCategory: "DeveloperApplication",
-                operatingSystem: "Any",
-                softwareVersion: "0.6.1",
-                license: "https://opensource.org/licenses/MIT",
-                sameAs: [REPO_URL, "https://www.npmjs.com/org/wingtics"],
-                offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-                author: { "@type": "Person", name: "Eduardo Calvo" },
-              },
-              {
                 "@context": "https://schema.org",
                 "@type": "WebSite",
                 name: SITE_NAME,

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_OPEN_GRAPH } from "../../src/site/meta";
 import Link from "next/link";
 import { ProsePage } from "../../src/views/Prose";
 
@@ -9,7 +10,12 @@ export const metadata: Metadata = {
   title: "Privacy",
   description: DESCRIPTION,
   alternates: { canonical: "/privacy" },
-  openGraph: { title: "Privacy — Wingtics", description: DESCRIPTION, url: "/privacy" },
+  openGraph: {
+    ...SITE_OPEN_GRAPH,
+    title: "Privacy — Wingtics",
+    description: DESCRIPTION,
+    url: "/privacy",
+  },
 };
 
 export default function Page() {
