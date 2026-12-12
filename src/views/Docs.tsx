@@ -462,8 +462,8 @@ export function DocsPage() {
           <p className="text-paragraph-sm lg:text-paragraph-md text-text-sub-600 max-w-[70ch] [&_a]:text-primary-base [&_a]:hover:underline [&_code]:font-mono [&_code]:text-[0.86em]">
             While signed in if required, open <code>/api/analytics</code> to check that it returns
             connector capabilities, then load your dashboard to verify the query. Compare your
-            layout with the <Link href="/demo">interactive dashboard demo</Link>. The demo may
-            show sample data, so verify your own connector before relying on its results.
+            layout with the <Link href="/demo">interactive dashboard demo</Link>. The demo may show
+            sample data, so verify your own connector before relying on its results.
           </p>
         </section>
 
