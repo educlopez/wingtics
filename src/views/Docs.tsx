@@ -12,14 +12,13 @@ import { useRegistryCommand } from "@/site/useRegistryCommand";
 
 const INSTALL = "pnpm add @wingtics/react @wingtics/core @wingtics/next @wingtics/connector-vercel";
 
-const PROVIDER = `import { AnalyticsProvider, Dashboard } from "@wingtics/react";
-import { createVercelConnector } from "@wingtics/connector-vercel";
+const PROVIDER = `"use client";
+
+import { createHttpConnector } from "@wingtics/core";
+import { AnalyticsProvider, Dashboard } from "@wingtics/react";
 import "@wingtics/react/styles.css";
 
-const connector = createVercelConnector({
-  token: process.env.VERCEL_TOKEN!,
-  projectId: process.env.VERCEL_PROJECT_ID!,
-});
+const connector = createHttpConnector({ endpoint: "/api/analytics" });
 
 export function Stats() {
   return (
@@ -54,6 +53,7 @@ import { createRouteHandlers } from "@wingtics/next";
 const connector = createVercelConnector({
   token: process.env.VERCEL_TOKEN!,
   projectId: process.env.VERCEL_PROJECT_ID!,
+  teamId: process.env.VERCEL_TEAM_ID,
 });
 
 export const { GET, POST } = createRouteHandlers({ connector });`;
@@ -131,8 +131,10 @@ export function DocsPage() {
             AnalyticsProvider
           </h2>
           <p className="text-paragraph-sm lg:text-paragraph-md text-text-sub-600 max-w-[70ch] [&_a]:text-primary-base [&_a]:hover:underline [&_code]:font-mono [&_code]:text-[0.86em]">
-            One provider around the tree. Widgets and hooks read the connector, range, and theme
-            from context. <code>theme</code> is light or dark — not a color palette.
+            To build a Vercel Web Analytics dashboard in Next.js, first create the{" "}
+            <Link href="#keys">server route</Link> below. Then render <code>Stats</code> on your
+            page. The browser calls that route through an HTTP connector. Widgets and hooks read the
+            connector, date range, and theme from the provider.
           </p>
           <CodeBlock code={PROVIDER} lang="tsx" title="provider.tsx" />
           <PropsTable
@@ -450,14 +452,18 @@ export function DocsPage() {
             Keys stay on the server
           </h2>
           <p className="text-paragraph-sm lg:text-paragraph-md text-text-sub-600 max-w-[70ch] [&_a]:text-primary-base [&_a]:hover:underline [&_code]:font-mono [&_code]:text-[0.86em]">
-            Do not put vendor tokens in the browser bundle. <code>@wingtics/next</code> proxies the
-            connector. The client uses <code>createHttpConnector</code>.
+            Put this file at <code>app/api/analytics/route.ts</code> and set{" "}
+            <code>VERCEL_TOKEN</code> and <code>VERCEL_PROJECT_ID</code> in the server environment.
+            Set <code>VERCEL_TEAM_ID</code> if your project needs team scope. Do not prefix these
+            with <code>NEXT_PUBLIC_</code>. If the dashboard is private, apply session checks to the
+            data route too, not just the page.
           </p>
           <CodeBlock code={HANDLER} lang="ts" title="route.ts" />
           <p className="text-paragraph-sm lg:text-paragraph-md text-text-sub-600 max-w-[70ch] [&_a]:text-primary-base [&_a]:hover:underline [&_code]:font-mono [&_code]:text-[0.86em]">
-            Browser: <code>createHttpConnector({`{ endpoint: "/api/v1/analytics" }`})</code>. This
-            site does that in <code>app/api/analytics/route.ts</code>. Also{" "}
-            <code>examples/next-app-route.ts</code>.
+            While signed in if required, open <code>/api/analytics</code> to check that it returns
+            connector capabilities, then load your dashboard to verify the query. Compare your
+            layout with the <Link href="/demo">interactive dashboard demo</Link>. The demo may show
+            sample data, so verify your own connector before relying on its results.
           </p>
         </section>
 

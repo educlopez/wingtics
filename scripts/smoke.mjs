@@ -41,6 +41,12 @@ const PASSES = [
   { width: 320, locale: "en-US" },
   { width: 390, locale: "en-US" },
   { width: 1440, locale: "de-DE" },
+  {
+    width: 390,
+    locale: "en-US",
+    nextUtcDay: true,
+    paths: ["/", "/components", "/components/horizon-chart"],
+  },
 ];
 
 /** Pages worth loading: the index that renders every mark, plus a few details. */
@@ -105,11 +111,29 @@ async function stuckMarks(page) {
 }
 
 async function run() {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({
+    channel: process.env.SMOKE_CHROME_CHANNEL || undefined,
+    timeout: 15_000,
+  });
+  const abort = new AbortController();
+  const fetch = (input, init) => globalThis.fetch(input, { ...init, signal: abort.signal });
+  const deadline = setTimeout(() => {
+    fail("Exceeded the 3-minute smoke deadline");
+    abort.abort();
+    void browser.close();
+  }, 180_000);
   try {
-    for (const { width, locale } of PASSES) {
-      const context = await browser.newContext({ viewport: { width, height: 900 }, locale });
+    for (const { width, locale, nextUtcDay, paths = PATHS } of PASSES) {
+      const context = await browser.newContext({
+        viewport: { width, height: 900 },
+        locale,
+        ...(nextUtcDay && { timezoneId: "UTC" }),
+      });
       const page = await context.newPage();
+      const label = `[${width} ${locale}${nextUtcDay ? " next UTC day" : ""}]`;
+      if (nextUtcDay) {
+        await page.clock.setFixedTime(new Date(Date.now() + 86_400_000));
+      }
 
       const consoleErrors = [];
       page.on("console", (message) => {
@@ -121,13 +145,13 @@ async function run() {
       });
       page.on("pageerror", (error) => consoleErrors.push(`pageerror: ${error.message}`));
 
-      for (const path of PATHS) {
+      for (const path of paths) {
         consoleErrors.length = 0;
         const response = await page.goto(`${BASE}${path}`, { waitUntil: "networkidle" });
-        console.log(`[${width} ${locale}] ${path}`);
+        console.log(`${label} ${path}`);
 
         if (!response || !response.ok()) {
-          fail(`[${width} ${locale}] ${path} responded ${response?.status() ?? "no response"}`);
+          fail(`${label} ${path} responded ${response?.status() ?? "no response"}`);
           continue;
         }
 
@@ -135,7 +159,7 @@ async function run() {
         await page.waitForTimeout(1200);
 
         for (const mark of await stuckMarks(page)) {
-          fail(`[${width} ${locale}] ${path} — blank mark — ${mark}`);
+          fail(`${label} ${path} — blank mark — ${mark}`);
         }
 
         // Naming the element matters more than the number: text metrics differ
@@ -180,13 +204,11 @@ async function run() {
           const who = overflow.culprits.length
             ? ` — ${overflow.culprits.join(" | ")}`
             : " — no uncontained element found; likely an intrinsic min-width";
-          fail(
-            `[${width} ${locale}] ${path} — body scrolls horizontally by ${overflow.px}px${who}`,
-          );
+          fail(`${label} ${path} — body scrolls horizontally by ${overflow.px}px${who}`);
         }
 
         for (const error of consoleErrors) {
-          fail(`[${width} ${locale}] ${path} — ${error}`);
+          fail(`${label} ${path} — ${error}`);
         }
       }
 
@@ -419,7 +441,10 @@ async function run() {
     if (!ogImage) fail("no og:image meta tag");
     else if (!ogImage.startsWith("http")) fail(`og:image is not absolute: ${ogImage}`);
     else console.log(`[meta] og:image ${ogImage}`);
+  } catch (error) {
+    if (!abort.signal.aborted) throw error;
   } finally {
+    clearTimeout(deadline);
     await browser.close();
   }
 
