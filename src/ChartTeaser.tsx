@@ -1,8 +1,7 @@
 "use client";
 
-import { useCallback, useMemo } from "react";
-import { createMockConnector, mockQuery } from "@wingtics/connector-mock";
-import type { AnalyticsQuery } from "@wingtics/core";
+import { useMemo } from "react";
+import { createMockConnector } from "@wingtics/connector-mock";
 import {
   AnalyticsProvider,
   AreaChart,
@@ -11,6 +10,7 @@ import {
   type AnalyticsTheme,
 } from "@wingtics/react";
 import Link from "next/link";
+import { queryPreviewSample } from "@/catalog/previewSample";
 import * as Button from "@/components/ui/button";
 
 function TeaserCharts() {
@@ -65,19 +65,13 @@ export function ChartTeaser({ theme }: { theme: AnalyticsTheme }) {
     () => createMockConnector({ profile: "full", siteName: "Chart teaser", seed: 11 }),
     [],
   );
-  const previewQuery = useCallback(
-    (query: AnalyticsQuery) =>
-      mockQuery({ ...query, range: query.range ?? "30d" }, { profile: "full", seed: 11 }),
-    [],
-  );
-
   return (
     <div>
       <AnalyticsProvider
         connector={connector}
         theme={theme}
         range="30d"
-        previewQuery={previewQuery}
+        previewQuery={queryPreviewSample}
       >
         <TeaserCharts />
       </AnalyticsProvider>

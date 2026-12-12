@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { createMockConnector, mockQuery } from "@wingtics/connector-mock";
+import { useEffect, useMemo, useState } from "react";
+import { createMockConnector } from "@wingtics/connector-mock";
 import { createHttpConnector, type AnalyticsQuery, type SeriesPoint } from "@wingtics/core";
 import {
   AnalyticsProvider,
@@ -86,6 +86,7 @@ import { BreakdownCardPreview } from "./BreakdownCardPreview";
 import { MetricTabsPreview } from "./MetricTabsPreview";
 import type { PreviewKnobs } from "./knobs";
 import { buildRadialTimePreviewQuery } from "./previewQueries";
+import { queryPreviewSample } from "./previewSample";
 
 function useCredentialedSeries({
   enabled,
@@ -817,11 +818,6 @@ export function LivePreview({
     () => createMockConnector({ profile: "full", siteName: "Catalog", seed: 11 }),
     [],
   );
-  const previewQuery = useCallback(
-    (query: AnalyticsQuery) =>
-      mockQuery({ ...query, range: query.range ?? "30d" }, { profile: "full", seed: 11 }),
-    [],
-  );
   const resolved: PreviewKnobs = {
     variant: knobs?.variant ?? variant ?? "",
     metric: knobs?.metric ?? (slug === "gauge-chart" ? "bounceRate" : "visitors"),
@@ -837,7 +833,12 @@ export function LivePreview({
   };
 
   return (
-    <AnalyticsProvider connector={connector} theme={theme} range="30d" previewQuery={previewQuery}>
+    <AnalyticsProvider
+      connector={connector}
+      theme={theme}
+      range="30d"
+      previewQuery={queryPreviewSample}
+    >
       <PreviewInner slug={slug} knobs={resolved} preview={preview} />
     </AnalyticsProvider>
   );
