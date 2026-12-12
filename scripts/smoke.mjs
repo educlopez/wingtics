@@ -115,8 +115,11 @@ async function run() {
     channel: process.env.SMOKE_CHROME_CHANNEL || undefined,
     timeout: 15_000,
   });
+  const abort = new AbortController();
+  const fetch = (input, init) => globalThis.fetch(input, { ...init, signal: abort.signal });
   const deadline = setTimeout(() => {
-    fail("Browser exceeded the 3-minute smoke deadline");
+    fail("Exceeded the 3-minute smoke deadline");
+    abort.abort();
     void browser.close();
   }, 180_000);
   try {
@@ -438,6 +441,8 @@ async function run() {
     if (!ogImage) fail("no og:image meta tag");
     else if (!ogImage.startsWith("http")) fail(`og:image is not absolute: ${ogImage}`);
     else console.log(`[meta] og:image ${ogImage}`);
+  } catch (error) {
+    if (!abort.signal.aborted) throw error;
   } finally {
     clearTimeout(deadline);
     await browser.close();
