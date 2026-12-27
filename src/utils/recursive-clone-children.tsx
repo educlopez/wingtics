@@ -1,5 +1,9 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import * as React from "react";
+
+type CloneableProps = Record<string, unknown> & {
+  asChild?: boolean;
+  children?: React.ReactNode;
+};
 
 /**
  * Recursively clones React children, adding additional props to components with matched display names.
@@ -14,30 +18,30 @@ import * as React from "react";
  */
 export function recursiveCloneChildren(
   children: React.ReactNode,
-  additionalProps: any,
+  additionalProps: object,
   displayNames: string[],
   uniqueId: string,
   asChild?: boolean,
 ): React.ReactNode | React.ReactNode[] {
   const mappedChildren = React.Children.map(children, (child: React.ReactNode, index) => {
-    if (!React.isValidElement(child)) {
+    if (!React.isValidElement<CloneableProps>(child)) {
       return child;
     }
 
     const displayName = (child.type as React.ComponentType)?.displayName || "";
     const newProps = displayNames.includes(displayName) ? additionalProps : {};
 
-    const childProps = (child as React.ReactElement<any>).props;
+    const childProps = child.props;
 
     return React.cloneElement(
       child,
       { ...newProps, key: `${uniqueId}-${index}` },
       recursiveCloneChildren(
-        childProps?.children,
+        childProps.children,
         additionalProps,
         displayNames,
         uniqueId,
-        childProps?.asChild,
+        childProps.asChild,
       ),
     );
   });
