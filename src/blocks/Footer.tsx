@@ -11,6 +11,7 @@ import Link from "next/link";
 import * as Button from "@/components/ui/button";
 import * as LinkButton from "@/components/ui/link-button";
 import { BrandMark } from "@/site/BrandMark";
+import type { Project } from "@/site/projects";
 
 const socialLinksData = [
   { id: "github", href: "https://github.com/educlopez/wingtics", icon: RiGithubFill },
@@ -64,7 +65,7 @@ const footerLinksData = {
   ],
 };
 
-export function Footer() {
+export function Footer({ projects }: { projects: Project[] }) {
   return (
     <footer className="border-stroke-soft-200 mt-10 w-full border-t lg:mt-20">
       <div className="mx-auto flex w-full max-w-7xl flex-col justify-center px-6 pt-10 pb-10 md:px-7 lg:flex-row lg:gap-20 lg:pt-20">
@@ -161,6 +162,29 @@ export function Footer() {
           </div>
         </div>
       </div>
+      {/* A row, not a column: ten names would tower over the columns above. */}
+      <nav
+        aria-labelledby="footer-projects"
+        className="border-stroke-soft-200 mx-auto flex w-full max-w-7xl flex-col gap-4 border-t px-6 py-8 md:px-7"
+      >
+        <div id="footer-projects" className="text-label-sm text-text-soft-400">
+          More from Eduardo
+        </div>
+        <ul className="flex flex-wrap gap-x-6 gap-y-3">
+          {projects.map((project) => (
+            <li key={project.url}>
+              <LinkButton.Root
+                className="text-text-sub-600 text-label-sm h-auto cursor-pointer"
+                asChild
+              >
+                <a href={project.url} title={project.note}>
+                  {project.name}
+                </a>
+              </LinkButton.Root>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </footer>
   );
 }

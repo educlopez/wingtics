@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { Geist_Mono, Inter } from "next/font/google";
+import { getProjects } from "../src/site/projects";
 import { SiteShell } from "../src/site/SiteShell";
 import { REPO_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "../src/site/meta";
 import "../src/tailwind.css";
@@ -88,7 +89,9 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const projects = await getProjects();
+
   return (
     <html
       lang="en"
@@ -103,7 +106,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body>
-        <SiteShell>{children}</SiteShell>
+        <SiteShell projects={projects}>{children}</SiteShell>
         {/* Structured data: SoftwareSourceCode is the accurate type for a
             library. WebSite carries the search action target. */}
         {/* The IANA-registered relation for an API description, so a client
