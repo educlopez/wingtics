@@ -3,11 +3,12 @@
 import type { ReactNode } from "react";
 import { Footer } from "@/blocks/Footer";
 import { Navigation } from "@/blocks/Navigation";
+import type { Project } from "@/site/projects";
 import { ThemeProvider } from "@/site/theme";
 
 export { useSite } from "@/site/theme";
 
-export function SiteShell({ children }: { children: ReactNode }) {
+export function SiteShell({ children, projects }: { children: ReactNode; projects: Project[] }) {
   return (
     <ThemeProvider>
       <a
@@ -21,7 +22,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <main id="content" className="flex-1">
           {children}
         </main>
-        <Footer />
+        <Footer projects={projects} />
       </div>
     </ThemeProvider>
   );
