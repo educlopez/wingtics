@@ -89,9 +89,9 @@ export default function Page() {
       <section>
         <h2>Who builds it</h2>
         <p>
-          Wingtics is built by <a href="https://educalvo.com">Eduardo Calvo</a> and is developed in
-          the open at <a href={REPO_URL}>github.com/educlopez/wingtics</a>. It was called Analytics
-          Kit until September 2026. Issues and pull requests are welcome — see{" "}
+          Wingtics is built by <a href="https://educalvolopez.com">Eduardo Calvo</a> and is
+          developed in the open at <a href={REPO_URL}>github.com/educlopez/wingtics</a>. It was
+          called Analytics Kit until September 2026. Issues and pull requests are welcome — see{" "}
           <Link href="/contact">contact</Link>.
         </p>
       </section>
