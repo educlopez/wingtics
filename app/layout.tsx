@@ -127,7 +127,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 author: {
                   "@type": "Person",
                   name: "Eduardo Calvo",
-                  url: "https://educalvo.com",
+                  url: "https://educalvolopez.com",
                   sameAs: ["https://github.com/educlopez"],
                 },
               },
